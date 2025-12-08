@@ -1,6 +1,4 @@
-
 "use client"
-
 import React, { useState } from "react"
 import MixtapeCard from "./mixtape-card";
 
