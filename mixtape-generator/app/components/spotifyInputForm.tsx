@@ -19,7 +19,6 @@ export default function SpotifyInputForm() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        //reset fields
         setError('');
         setData(null);
         setLoading(true);
@@ -37,7 +36,6 @@ export default function SpotifyInputForm() {
 
             const result: CardData = await response.json();
             setData(result);
-
             setUrl('');
         }
         catch (ex) {
@@ -49,22 +47,22 @@ export default function SpotifyInputForm() {
     };
 
     return (
-        <div className="max-w-lg mx-auto p-8">
-            <h1 className="text-4xl font-bold mb-4 text-center">
+        <div className="max-w-lg mx-auto p-4 sm:p-8">
+            <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-center">
                 Mixtape Generator
             </h1>
 
-            <p className="text-center text-gray-600 mb-6">
+            <p className="text-center text-gray-600 mb-6 text-sm sm:text-base">
                 Paste a spotify link to create a shareable mixtape card!
             </p>
 
             <form onSubmit={handleSubmit}
-                className="flex gap-2 mb-6">
+                className="flex flex-col sm:flex-row gap-2 mb-6">
                 <input type="text"
-                    placeholder="Paste Spotify link (track, album, or playlist)"
+                    placeholder="Paste Spotify link..."
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    className="flex-1 px-4 py-2 border rounded-lg bg-gray-800 border 
+                    className="flex-1 px-4 py-2 border rounded-lg bg-gray-800
                     border-green-500 
                     focus:outline-none text-white placeholder-gray-500
                     focus:ring-2 focus:ring-green-500"
@@ -72,9 +70,9 @@ export default function SpotifyInputForm() {
                 <button
                     type='submit'
                     disabled={loading || !url.trim()}
-                    className="px-8 py-3 bg-green-500 hover:bg-green-600 rounded-lg 
-                    font-semibold disabled:cursor-not-allowed transistion-colors">
-                    {loading ? 'Mixtape card loading...' : 'Generate'}
+                    className="px-6 py-2 sm:px-8 sm:py-3 bg-green-500 hover:bg-green-600 rounded-lg 
+                    font-semibold disabled:cursor-not-allowed transition-colors">
+                    {loading ? 'Loading...' : 'Generate'}
                 </button>
             </form>
 
@@ -88,10 +86,9 @@ export default function SpotifyInputForm() {
 
             {data && !loading && (
                 <div className="animate-fadeIn">
-                    <MixtapeCard{...data} />
+                    <MixtapeCard {...data} />
                 </div>
             )}
-
         </div>
     );
 }
