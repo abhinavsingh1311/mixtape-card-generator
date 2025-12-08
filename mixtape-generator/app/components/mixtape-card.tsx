@@ -23,6 +23,8 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                 backgroundColor: null,
                 allowTaint: true,
                 useCORS: true,
+                height: cardRef.current.scrollHeight,
+                windowHeight: cardRef.current.scrollHeight,
             });
             const link = document.createElement('a');
             link.href = canvas.toDataURL('image/png');
@@ -41,8 +43,8 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                 style={{
                     width: '100%',
                     maxWidth: '384px',
-                    minHeight: '600px',
                     padding: '24px',
+                    paddingBottom: '32px',
                     textAlign: 'center',
                     color: '#ffffff',
                     background: 'linear-gradient(to bottom right, #581c87 0%, #6b21a8 50%, #000000 100%)',
@@ -51,7 +53,6 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'flex-start',
                 }}
             >
                 {image && (
@@ -93,7 +94,7 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                         textAlign: 'left',
                         fontSize: '12px',
                         color: '#9ca3af',
-                        marginTop: 'auto',
+                        marginTop: '16px',
                     }}>
                         <p style={{
                             fontSize: '10px',

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "get some mixtape cards",
   description: "Made with Spotify's API.",
-  authors: "Abhinav Singh"
+  authors: { name: "Abhinav Singh" }
 };
 
 export default function RootLayout({
