@@ -60,10 +60,11 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                     <Image
                         src={image}
                         alt={title}
+                        width={256}
+                        height={256}
                         style={{
                             width: '80%',
                             maxWidth: '256px',
-                            aspectRatio: '1/1',
                             borderRadius: '8px',
                             marginBottom: '20px',
                             objectFit: 'cover',
