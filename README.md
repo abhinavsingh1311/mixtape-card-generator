@@ -17,7 +17,7 @@ Turn your favorite Spotify tracks, albums, and playlists into beautiful, shareab
 
 ## Demo
 
-![Mixtape Card Example](mixtape-generator/public/Screenshot 2025-12-22 041523.png)
+![Mixtape Card Example](mixtape-generator/public/demo.png)
 
 **Live Demo:** [get mixtape here](https://somemixtapes.com)
 
