@@ -1,89 +1,109 @@
-# Mixtape Card Generator
+# 🎵 Mixtape Card Generator
 
-Users paste Spotify links and generate a shareable mixtape card.
+Turn your favorite Spotify tracks, albums, and playlists into beautiful, shareable mixtape cards.
 
-## System Design
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwind-css)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-### Project Overview
+## Features
 
-- Users paste a Spotify playlist, album, or track link
-- App fetches metadata from Spotify API (cover art, song titles, artists, duration)
-- Generates a beautiful, shareable "mixtape card" (image or interactive card)
-- User can download as image, share via link, or copy to clipboard
+- **Paste & Generate** – Simply paste any Spotify link (track, album, or playlist)
+- **Beautiful Cards** – Auto-generates styled cards with album art, title, and top tracks
+- **Download as PNG** – Save your mixtape card as an image to share anywhere
+- **Open in Spotify** – Quick link back to the original content
+- **Mobile Responsive** – Works seamlessly on desktop and mobile devices
 
-### Tech Stack
+## Demo
 
-| Component | Technology | Notes |
-|-----------|-----------|-------|
-| Frontend | Next.js + React | Modern UI framework |
-| Styling | Tailwind CSS + Canvas/HTML2Canvas | Responsive design & image generation |
-| Backend | Next.js API Routes | Secure Spotify API calls |
-| Database | None (SQLite optional for Phase 2) | Not required for MVP |
-| Spotify Integration | Spotify Web API | Free tier read-only access |
-| Deployment | Vercel | Seamless Next.js deployment |
+![Mixtape Card Example](mixtape-generator/public/Screenshot 2025-12-22 041523.png)
 
-### Architecture Flow
+**Live Demo:** [get mixtape here](https://somemixtapes.com)
 
-```
-USER BROWSER
-    ↓
-React Component: Spotify Link Input
-  - Input field for Spotify URL
-  - URL format validation
-  - Trigger API call to /api/spotify
-    ↓
-Mixtape Card Display Component
-  - Album/playlist art
-  - Title + artist list
-  - Beautiful Tailwind styling
-    ↓
-Download / Share Action Buttons
-  - Download as PNG (html2canvas)
-  - Copy shareable link (URL with query params)
-    ↓
-NEXT.JS API ROUTE: /api/spotify
-  - Parse Spotify URL → extract ID
-  - Fetch metadata via Spotify Web API
-  - Return: title, artists, image, tracks, duration
-  - Handle errors gracefully
-    ↓
-SPOTIFY WEB API (External)
-  - GET /v1/tracks/{id}
-  - GET /v1/albums/{id}
-  - GET /v1/playlists/{id}
+## Tech Stack
+
+- **Framework:** Next.js 16 with React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Image Generation:** html2canvas
+- **API:** Spotify Web API
+- **Deployment:** Vercel
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- Spotify Developer Account ([Create one here](https://developer.spotify.com/dashboard))
+
+### Installation
+
+1. **Clone the repository**
+```bash
+   git clone https://github.com/yourusername/mixtape-card-generator.git
+   cd mixtape-card-generator/mixtape-generator
 ```
 
-### Core Features
-
-#### MVP (Must Have)
-- Paste Spotify link → fetch metadata
-- Display mixtape card (album art, title, artist)
-- Download as PNG image
-- Shareable link (URL-encoded, no database)
-
-#### Phase 2 (Nice to Have)
-- Custom text overlay (user's name, date)
-- Multiple card design templates
-- Social media share buttons
-- Top 5 tracks display from playlist
-
-#### Out of Scope
-- User accounts / authentication
-- Save collections
-- Real-time Spotify sync
-
-### User Flow
-
+2. **Install dependencies**
+```bash
+   npm install
 ```
-1. User lands on homepage
-2. Sees input: "Paste your Spotify link here"
-3. Pastes: https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp
-4. Frontend validates URL format
-5. Sends POST request to /api/spotify with URL
-6. Backend extracts track ID and calls Spotify API
-7. Spotify returns: { title, artist, image, duration, tracks[] }
-8. React renders Mixtape Card with data
-9. User sees card with album art, title, artist, duration
-10. User clicks "Download" → html2canvas converts to PNG
-    OR "Share" → generates link with compressed data
+
+3. **Set up environment variables**
+   
+   Create a `.env.local` file in the root directory:
+```env
+   SPOTIFY_CLIENT_ID=your_client_id
+   SPOTIFY_CLIENT_SECRET=your_client_secret
 ```
+
+4. **Run the development server**
+```bash
+   npm run dev
+```
+
+5. **Open [http://localhost:3000](http://localhost:3000)** in your browser
+
+## Usage
+
+1. Copy a Spotify link (track, album, or playlist)
+2. Paste it into the input field
+3. Click **Generate**
+4. Download your card or open in Spotify
+
+**Supported link formats:**
+```
+https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp
+https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy
+https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M
+```
+
+## Roadmap
+
+- [x] Basic card generation
+- [x] PNG download
+- [x] Mobile responsive design
+- [ ] Custom text overlay (name, date)
+- [ ] Multiple card templates
+- [ ] Social media share buttons
+
+## Contributing
+
+Contributions are welcome! Feel free to:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- [Spotify Web API](https://developer.spotify.com/documentation/web-api)
+- [html2canvas](https://html2canvas.hertzen.com/)
+- [Next.js](https://nextjs.org/)
