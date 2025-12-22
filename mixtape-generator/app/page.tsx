@@ -1,4 +1,3 @@
-import Image from "next/image";
 import SpotifyInputForm from "./components/spotifyInputForm";
 
 export default function Home() {

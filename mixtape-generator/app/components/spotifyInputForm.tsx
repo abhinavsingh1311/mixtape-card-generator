@@ -38,7 +38,7 @@ export default function SpotifyInputForm() {
             setData(result);
             setUrl('');
         }
-        catch (ex) {
+        catch {
             setError('Failed to fetch the api , check spotify and try again!');
         }
         finally {

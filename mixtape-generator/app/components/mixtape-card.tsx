@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import html2canvas from 'html2canvas';
+import Image from "next/image";
 
 interface MixtapeCardProps {
     title: string;
@@ -56,7 +57,7 @@ export default function MixtapeCard({ title, artist, image, tracks, externalUrl 
                 }}
             >
                 {image && (
-                    <img
+                    <Image
                         src={image}
                         alt={title}
                         style={{

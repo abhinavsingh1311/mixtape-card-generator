@@ -12,11 +12,25 @@ interface ErrorResponse {
     error: string;
 }
 
+interface SpotifyArtist {
+    name: string;
+}
+
+interface SpotifyTrack {
+    name: string;
+}
+
+interface SpotifyPlaylistTrack {
+    track: {
+        name: string;
+    };
+}
+
 const not_base_url = "https://api.spotify.com/v1";
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 
 
-type TrackItem = { name: string };
+// type TrackItem = { name: string };
 
 
 export async function POST(request: NextRequest) {
@@ -59,20 +73,20 @@ export async function POST(request: NextRequest) {
 
         if (type === 'track') {
             title = spotifyData.name;
-            artist = spotifyData.artists.map((a: any) => a.name).join(', ');
+            artist = spotifyData.artists.map((a: SpotifyArtist) => a.name).join(', ');
             image = spotifyData.album.images[0]?.url || '';
         } else if (type === 'album') {
             title = spotifyData.name;
-            artist = spotifyData.artists.map((a: any) => a.name).join(', ');
+            artist = spotifyData.artists.map((a: SpotifyArtist) => a.name).join(', ');
             image = spotifyData.images[0]?.url || '';
-            tracks = spotifyData.tracks.items.slice(0, 10).map((t: any) => t.name);
+            tracks = spotifyData.tracks.items.slice(0, 10).map((t: SpotifyTrack) => t.name);
         } else if (type === 'playlist') {
             title = spotifyData.name;
             artist = spotifyData.owner.display_name;
             image = spotifyData.images[0]?.url || '';
             tracks = spotifyData.tracks.items
                 .slice(0, 10)
-                .map((t: any) => t.track.name)
+                .map((t: SpotifyPlaylistTrack) => t.track.name)
                 .filter((name: string) => name);
         }
         //extract releavant info
