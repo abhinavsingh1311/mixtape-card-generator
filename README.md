@@ -41,7 +41,7 @@ Turn your favorite Spotify tracks, albums, and playlists into beautiful, shareab
 
 1. **Clone the repository**
 ```bash
-   git clone https://github.com/yourusername/mixtape-card-generator.git
+   git clone https://github.com/abhinavsingh1311/mixtape-card-generator.git
    cd mixtape-card-generator/mixtape-generator
 ```
 
